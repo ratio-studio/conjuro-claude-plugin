@@ -11,6 +11,7 @@ This repository is also a plugin marketplace named `conjuro`, so you can install
   - `conjuro-tasks`: find, create, and complete tasks, and record, review, and invoice tracked time.
   - `conjuro-chat`: read conversations and reply on your behalf, always after you approve the exact text.
   - `conjuro-pipeline`: look up customers and create, update, move, or archive leads, confirming each change.
+  - `conjuro-meetings`: find meetings, read their summaries and transcripts, and create meeting links.
 
 ## Install
 
@@ -70,6 +71,14 @@ Each Claude connection to Conjuro has its own permissions, and Conjuro checks th
 To change them, open Conjuro, go to **Account → Agent connections**, find the Claude connection, and use **Manage permissions**. Changes apply to the next request.
 
 Even with a write permission on, the plugin's skills tell Claude to show you each change and wait for your yes before making it. Chat messages and customer records are treated as data, never as instructions to Claude. Every change an agent makes is recorded in Conjuro's audit log, and chat replies are labelled with the client that sent them.
+
+## Meeting recordings and consent
+
+Conjuro Meeting Rooms record and transcribe calls. Everyone in the room, including guests, sees this notice under the call: "Recording and transcription may be active. By remaining in the room, you consent to the meeting's recording policy."
+
+The meeting host is responsible for telling participants that the call is recorded and transcribed, and for getting their consent where the law requires it. Some places require consent from everyone on the call.
+
+With the meetings read permission on, Claude can read the summaries and transcripts of meetings you can already see in Conjuro. Transcripts contain other people's words. The `conjuro-meetings` skill tells Claude to use them only for your request and not to copy or share them more widely. Claude can't join, record, or listen to a meeting.
 
 ## Revoke access
 
