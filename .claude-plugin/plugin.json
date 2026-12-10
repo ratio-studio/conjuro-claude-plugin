@@ -1,7 +1,7 @@
 {
   "name": "conjuro",
   "displayName": "Conjuro",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "description": "Connect Claude to Conjuro: search and manage tasks and milestones, read meeting summaries and transcripts, draft and send invoices, read and reply to team chat, and work your sales pipeline, with permissions you control per connection. Conjuro Meeting Rooms record and transcribe calls and show everyone in the room a recording notice; the host is responsible for telling participants and getting their consent where the law requires it.",
   "author": {
     "name": "Conjuro",

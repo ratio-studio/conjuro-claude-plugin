@@ -1,12 +1,10 @@
 # Conjuro for Claude
 
-A Claude Code plugin that connects Claude to [Conjuro](https://conjuro.app) through Conjuro's MCP server. Once installed and signed in, Claude can search your tasks and projects, catch up on team conversations, and work your sales pipeline. It can only make changes you have allowed.
-
-This repository is also a plugin marketplace named `conjuro`, so you can install the plugin with two commands.
+A Claude plugin that connects Claude to [Conjuro](https://conjuro.app) through Conjuro's MCP server. Once installed and signed in, Claude can search your tasks and projects, catch up on team conversations, and work your sales pipeline. It can only make changes you have allowed.
 
 ## What's included
 
-- **MCP server** `conjuro`, a remote HTTP server at `https://live.conjuro.app/mcp`. It appears in `/mcp` as `plugin:conjuro:conjuro`. Sign-in uses OAuth; no API key is stored in this plugin.
+- **MCP server** `conjuro`, a remote HTTP server at `https://live.conjuro.app/mcp`. Sign-in uses OAuth; no API key is stored in this plugin.
 - **Skills** that teach Claude how to use Conjuro safely:
   - `conjuro-tasks`: find, create, and complete tasks, and record, review, and invoice tracked time.
   - `conjuro-chat`: read conversations and reply on your behalf, always after you approve the exact text.
@@ -15,33 +13,9 @@ This repository is also a plugin marketplace named `conjuro`, so you can install
 
 ## Install
 
-### Terminal (Claude Code CLI)
+Find **Conjuro** in Claude's plugin directory and add it. Then connect it: open Claude's list of connected servers, choose **Conjuro**, and sign in. Your browser opens Conjuro: sign in, check the workspace and permissions on the consent screen, and approve.
 
-```bash
-claude plugin marketplace add ratio-studio/conjuro-claude-plugin
-```
-
-```bash
-claude plugin install conjuro@conjuro
-```
-
-Or both in one step (Claude Code v2.1.292 or later):
-
-```bash
-claude plugin install conjuro --marketplace ratio-studio/conjuro-claude-plugin
-```
-
-Then start `claude`, run `/mcp`, select `plugin:conjuro:conjuro`, and choose **Authenticate**. Your browser opens Conjuro: sign in, check the workspace and permissions on the consent screen, and approve. You can also sign in from the shell with `claude mcp login plugin:conjuro:conjuro`.
-
-### Claude desktop app (Code tab)
-
-The desktop app's Code tab uses the same Claude Code plugins as the terminal, so a plugin installed with the commands above is already available there. To install from inside a session instead, type:
-
-```text
-/plugin install conjuro --marketplace ratio-studio/conjuro-claude-plugin
-```
-
-Then type `/mcp`, choose `plugin:conjuro:conjuro`, and authenticate in the browser window that opens.
+The same plugin works in Claude Code in the terminal and in the Code tab of the Claude desktop app.
 
 ### Try it
 
@@ -82,19 +56,9 @@ With the meetings read permission on, Claude can read the summaries and transcri
 
 ## Revoke access
 
-- **In Conjuro:** **Account → Agent connections**, then revoke the Claude connection. This immediately disables its tokens; Claude has to sign in again to reconnect.
-- **In Claude Code:** run `/mcp`, select `plugin:conjuro:conjuro`, and choose **Clear authentication** to forget the local sign-in.
-- **Remove the plugin:**
-
-  ```bash
-  claude plugin uninstall conjuro@conjuro
-  ```
-
-  To also remove the marketplace:
-
-  ```bash
-  claude plugin marketplace remove conjuro
-  ```
+- **In Conjuro:** **Account → Agent connections**, then revoke the Claude connection. This immediately ends its access; Claude has to sign in again to reconnect.
+- **In Claude:** open the list of connected servers, choose **Conjuro**, and clear its sign-in.
+- **Remove the plugin:** remove **Conjuro** from your installed plugins in Claude.
 
 Uninstalling the plugin doesn't revoke the connection on Conjuro's side; revoke it in Conjuro too if you're done with it.
 
@@ -104,24 +68,6 @@ The plugin contains no code that runs on your machine. Its only network endpoint
 
 Conjuro's [Privacy Policy](https://conjuro.app/privacy) and [Terms of Service](https://conjuro.app/terms) apply to your use of Conjuro through this plugin.
 
-## Development
-
-Validate the plugin and marketplace:
-
-```bash
-claude plugin validate --strict .
-```
-
-Install from a local checkout:
-
-```bash
-claude plugin marketplace add ./
-```
-
-```bash
-claude plugin install conjuro@conjuro
-```
-
 ## License
 
-Copyright 2026 Local Ventures & Investments, LLC (d/b/a ratio.dev). Licensed under the [Apache License, Version 2.0](LICENSE). The Conjuro name and logo aren't covered by the license.
+Copyright 2026 Local Ventures & Investments, LLC. Licensed under the [Apache License, Version 2.0](LICENSE). The Conjuro name and logo aren't covered by the license.
