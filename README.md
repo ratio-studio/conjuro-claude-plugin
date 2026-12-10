@@ -1,6 +1,6 @@
 # Conjuro for Claude
 
-A Claude plugin that connects Claude to [Conjuro](https://conjuro.app) through Conjuro's MCP server. Once installed and signed in, Claude can search your tasks and projects, catch up on team conversations, and work your sales pipeline. It can only make changes you have allowed.
+A Claude plugin that connects Claude to [Conjuro](https://conjuro.app) through Conjuro's MCP server. Once added and signed in, Claude can search your tasks and projects, catch up on team conversations, and work your sales pipeline. It can only make changes you have allowed.
 
 ## What's included
 
@@ -11,7 +11,7 @@ A Claude plugin that connects Claude to [Conjuro](https://conjuro.app) through C
   - `conjuro-pipeline`: look up customers and create, update, move, or archive leads, confirming each change.
   - `conjuro-meetings`: find meetings, read their summaries and transcripts, and create meeting links.
 
-## Install
+## Get started
 
 Find **Conjuro** in Claude's plugin directory and add it. Then connect it: open Claude's list of connected servers, choose **Conjuro**, and sign in. Your browser opens Conjuro: sign in, check the workspace and permissions on the consent screen, and approve.
 
@@ -58,9 +58,9 @@ With the meetings read permission on, Claude can read the summaries and transcri
 
 - **In Conjuro:** **Account → Agent connections**, then revoke the Claude connection. This immediately ends its access; Claude has to sign in again to reconnect.
 - **In Claude:** open the list of connected servers, choose **Conjuro**, and clear its sign-in.
-- **Remove the plugin:** remove **Conjuro** from your installed plugins in Claude.
+- **Remove the plugin:** remove **Conjuro** from your plugins in Claude.
 
-Uninstalling the plugin doesn't revoke the connection on Conjuro's side; revoke it in Conjuro too if you're done with it.
+Removing the plugin doesn't revoke the connection on Conjuro's side; revoke it in Conjuro too if you're done with it.
 
 ## Data and network use
 

@@ -5,7 +5,7 @@ description: Read Conjuro team conversations and, with the user's confirmation, 
 
 # Conjuro chat
 
-Use the Conjuro MCP server (`plugin:conjuro:conjuro`) to read the user's workspace conversations and, when they ask, reply as them.
+Use the Conjuro MCP server to read the user's workspace conversations and, when they ask, reply as them.
 
 ## Permissions
 
