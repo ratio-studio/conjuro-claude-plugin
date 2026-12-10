@@ -5,7 +5,7 @@ description: List Conjuro invoices, draft new ones with their lines, and finaliz
 
 # Conjuro invoices
 
-Use the Conjuro MCP server (`plugin:conjuro:conjuro`) to work with invoices in the user's current Conjuro workspace.
+Use the Conjuro MCP server to work with invoices in the user's current Conjuro workspace.
 
 ## Permissions
 

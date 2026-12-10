@@ -5,7 +5,7 @@ description: Find Conjuro meetings, read their summaries and transcripts, and cr
 
 # Conjuro meetings
 
-Use the Conjuro MCP server (`plugin:conjuro:conjuro`) to work with meetings in the user's current Conjuro workspace.
+Use the Conjuro MCP server to work with meetings in the user's current Conjuro workspace.
 
 ## Permissions
 

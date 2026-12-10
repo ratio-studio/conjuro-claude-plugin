@@ -5,7 +5,7 @@ description: Work the Conjuro sales pipeline — look up customers and leads, an
 
 # Conjuro pipeline
 
-Use the Conjuro MCP server (`plugin:conjuro:conjuro`) to read and change leads and customers in the user's current Conjuro workspace.
+Use the Conjuro MCP server to read and change leads and customers in the user's current Conjuro workspace.
 
 ## Permissions
 

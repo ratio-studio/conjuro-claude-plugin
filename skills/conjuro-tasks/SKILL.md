@@ -5,7 +5,7 @@ description: Find, create, update, and complete tasks and milestones in Conjuro,
 
 # Conjuro tasks
 
-Use the Conjuro MCP server (`plugin:conjuro:conjuro`) to work with the user's tasks in their current Conjuro workspace.
+Use the Conjuro MCP server to work with the user's tasks in their current Conjuro workspace.
 
 ## Permissions
 
