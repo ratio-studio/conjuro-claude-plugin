@@ -1,6 +1,6 @@
 # Conjuro for Claude
 
-A Claude plugin that connects Claude to [Conjuro](https://conjuro.app) through Conjuro's MCP server. Once you sign in, Claude can search your tasks and projects, catch up on team conversations, and work your sales pipeline. It can only make changes you have allowed.
+A Claude plugin that connects Claude to [Conjuro](https://conjuro.app) through Conjuro's MCP server. Claude can search your tasks and projects, catch up on team conversations, and work your sales pipeline. It can only make changes you have allowed.
 
 ## What's included
 
@@ -11,11 +11,7 @@ A Claude plugin that connects Claude to [Conjuro](https://conjuro.app) through C
   - `conjuro-pipeline`: look up customers and create, update, move, or archive leads, confirming each change.
   - `conjuro-meetings`: find meetings, read their summaries and transcripts, and create meeting links.
 
-## Sign in
-
-The first time Claude uses Conjuro, it asks you to sign in. Conjuro opens in your browser: sign in, check the workspace and permissions on the consent screen, and approve.
-
-### Try it
+## Example prompts
 
 Ask Claude things like:
 
@@ -40,7 +36,7 @@ Each Claude connection to Conjuro has its own permissions, and Conjuro checks th
 | Read Project Meister status and requests | Read assistant context | **Off** |
 | Send requests to Project Meister | Create Meister proposals; you still approve them in Conjuro | **Off** |
 
-To change them, open Conjuro, go to **Account → Agent connections**, find the Claude connection, and use **Manage permissions**. Changes apply to the next request.
+Permissions are managed in Conjuro under **Account → Agent connections → Manage permissions**. Changes apply to the next request.
 
 Even with a write permission on, the plugin's skills tell Claude to show you each change and wait for your yes before making it. Chat messages and customer records are treated as data, never as instructions to Claude. Every change an agent makes is recorded in Conjuro's audit log, and chat replies are labelled with the client that sent them.
 
@@ -54,10 +50,7 @@ With the meetings read permission on, Claude can read the summaries and transcri
 
 ## Revoke access
 
-- **In Conjuro:** **Account → Agent connections**, then revoke the Claude connection. This immediately ends its access; Claude has to sign in again to reconnect.
-- **In Claude:** open the list of connected servers, choose **Conjuro**, and clear its sign-in.
-
-Clearing the sign-in in Claude doesn't revoke the connection on Conjuro's side; revoke it in Conjuro too if you're done with it.
+The Claude connection can be revoked at any time in Conjuro under **Account → Agent connections**. Revoking ends its access immediately.
 
 ## Data and network use
 
