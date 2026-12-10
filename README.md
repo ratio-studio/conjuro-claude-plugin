@@ -4,7 +4,7 @@ A Claude plugin that connects Claude to [Conjuro](https://conjuro.app) through C
 
 ## What's included
 
-- **MCP server** `conjuro`, a remote HTTP server at `https://live.conjuro.app/mcp`. Sign-in uses OAuth; no API key is stored in this plugin.
+- **Conjuro's MCP server**, hosted by Conjuro. Sign-in uses OAuth; no API key is stored in this plugin.
 - **Skills** that teach Claude how to use Conjuro safely:
   - `conjuro-tasks`: find, create, and complete tasks, and record, review, and invoice tracked time.
   - `conjuro-chat`: read conversations and reply on your behalf, always after you approve the exact text.
@@ -54,7 +54,7 @@ The Claude connection can be revoked at any time in Conjuro under **Account → 
 
 ## Data and network use
 
-The plugin contains no code that runs on your machine. Its only network endpoint is Conjuro's MCP server at `https://live.conjuro.app/mcp` (plus Conjuro's OAuth endpoints on the same host during sign-in). Tool results come from your Conjuro workspace and are shown to Claude to answer your requests.
+The plugin contains no code that runs on your machine. It talks only to Conjuro's MCP server and Conjuro's sign-in pages. Tool results come from your Conjuro workspace and are shown to Claude to answer your requests.
 
 Conjuro's [Privacy Policy](https://conjuro.app/privacy) and [Terms of Service](https://conjuro.app/terms) apply to your use of Conjuro through this plugin.
 
