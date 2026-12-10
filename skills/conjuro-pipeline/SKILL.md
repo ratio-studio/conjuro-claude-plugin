@@ -14,7 +14,7 @@ Use the Conjuro MCP server to read and change leads and customers in the user's 
 | Find customers, read stages, categories, sources | `conjuro_search_customers`, `conjuro_get_pipeline_options` | Read customers (granted by default) |
 | Create, update, move, archive leads | `conjuro_create_lead`, `conjuro_update_lead`, `conjuro_move_lead`, `conjuro_archive_lead` | **Create, update, move, and archive leads and customers** (off by default) |
 
-If a write tool is missing or returns `[permission_missing:conjuro.crm.write]`, tell the user to turn on that permission in Conjuro under **Account → Agent connections → Manage permissions** for this connection, then try again.
+If a write tool is missing or returns a `permission_missing` error, tell the user to turn on that permission in Conjuro under **Account → Agent connections → Manage permissions** for this connection, then try again.
 
 ## Look things up first
 
@@ -35,7 +35,7 @@ One confirmation covers one change. For a batch, list every change and get a yes
 
 ## Make the change
 
-- `conjuro_create_lead`: `name`, optional `stageId`, other fields as agreed, and a fresh `idempotencyKey` (8–200 characters, e.g. a UUID). Reuse the same key only when retrying the same lead after a failure.
+- `conjuro_create_lead`: `name`, optional `stageId`, other fields as agreed, and a fresh `idempotencyKey` (8–200 characters, for example a UUID). Reuse the same key only when retrying the same lead after a failure.
 - `conjuro_update_lead`: `customerId` plus **only** the fields that change. Conjuro merges them into the current record. To archive, use `conjuro_archive_lead`, not `status`.
 - `conjuro_move_lead`: `customerId` and the target `stageId`.
 - `conjuro_archive_lead`: `customerId`. This is destructive; never archive without explicit confirmation.

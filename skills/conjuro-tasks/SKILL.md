@@ -16,11 +16,11 @@ Use the Conjuro MCP server to work with the user's tasks in their current Conjur
 | Create, update, or complete tasks | `conjuro_create_task`, `conjuro_update_task`, `conjuro_complete_task` | **Create, update and complete tasks** (off by default) |
 | Record time, review it, mark it invoiced | `conjuro_record_task_time`, `conjuro_mark_task_invoiced` | **Create, update and complete tasks** (off by default) |
 
-If a write tool is missing or returns `[permission_missing:conjuro.tasks.write]`, tell the user to turn on **Create, update and complete tasks** in Conjuro under **Account → Agent connections → Manage permissions** for this connection, then try again. Don't look for a workaround.
+If a write tool is missing or returns a `permission_missing` error, tell the user to turn on **Create, update and complete tasks** in Conjuro under **Account → Agent connections → Manage permissions** for this connection, then try again. Don't look for a workaround.
 
 ## Find tasks
 
-1. Call `conjuro_search_tasks` with a short `query` (matched against task name, notes, project, customer, and owner). Narrow with `projectId`, `status`, `ownerId`, `dueAfter` / `dueBefore` (`YYYY-MM-DD`, inclusive), `slipping: true`, or `milestone: true`. For example, "what's due this week" is `dueAfter` today and `dueBefore` the end of the week; "what's slipping for Tony" is `slipping: true` with Tony's `ownerId` (from `owner.id` in earlier results).
+1. Call `conjuro_search_tasks` with a short `query` (matched against task name, notes, project, customer, and owner). Narrow with `projectId`, `status`, `ownerId`, `dueAfter` / `dueBefore` (`YYYY-MM-DD`, inclusive), `slipping: true`, or `milestone: true`. For example, "what's due this week" is `dueAfter` today and `dueBefore` the end of the week; "what's slipping for Tony" is `slipping: true` with Tony's `ownerId` (the owner's `id` in earlier results).
 2. Results are sorted by due date (`sort: "created"` for newest first). `total` is every match and `count` is this page; when `nextOffset` is set and the user wants more, call again with `offset: nextOffset`. Say so when you are only showing part of the list.
 3. Use `conjuro_get_task` with a `taskId` from the results when the user wants the details of one task.
 4. Summarise results as a short list: name, project, status, due date. Don't dump raw JSON.
@@ -112,7 +112,7 @@ Time on a task already marked invoiced can't change; tell the user to correct it
 
 Conjuro errors start with a code in brackets:
 
-- `[permission_missing:<scope>]`: the connection lacks that permission; tell the user where to turn it on (the message says).
+- `permission_missing`: the connection lacks a permission; tell the user where to turn it on (the message says).
 - `[auth_expired]`: the user must reconnect Conjuro in this client. Don't retry.
 - `[not_found]`: the task doesn't exist or isn't visible to the user.
 - `[invalid_request]`: fix the arguments the message names and try again.
