@@ -15,7 +15,7 @@ Use the Conjuro MCP server to work with invoices in the user's current Conjuro w
 | Draft an invoice | `conjuro_create_invoice` | **Create draft invoices** (off by default) |
 | Finalize and send | `conjuro_finalize_invoice` | **Finalize invoices and email them to customers (uses AMPS)** (off by default) |
 
-If a tool returns `[permission_missing:<scope>]`, tell the user to turn that permission on in Conjuro under **Account → Agent connections → Manage permissions**, then try again. Don't look for a workaround.
+If a tool returns a `permission_missing` error, tell the user to turn that permission on in Conjuro under **Account → Agent connections → Manage permissions**, then try again. Don't look for a workaround.
 
 ## Find invoices
 
@@ -33,7 +33,7 @@ Call `conjuro_list_invoices`. Filter with `status` (`draft`, `finalized`, `paid`
 When the user wants to invoice tracked time:
 
 1. Find what is ready with `conjuro_search_tasks` and `reviewed: true`, `invoiced: false` (plus the `projectId`). Group by customer and project; one invoice covers one customer and project.
-2. Draft the invoice as above, one line per task (or per category if the user prefers), using each task's `time.hours` as the quantity and `time.price` ÷ `time.hours` (the project's rate) as the unit price, so the line totals match `time.price`.
+2. Draft the invoice as above, one line per task (or per category if the user prefers), using the `hours` in each task's `time` as the quantity and its `price` ÷ `hours` (the project's rate) as the unit price, so the line totals match that `price`.
 3. Only after the user confirms the time has been billed, mark each task with `conjuro_mark_task_invoiced` (see the `conjuro-tasks` skill), so the same time isn't billed twice. Drafting an invoice doesn't mark tasks invoiced on its own.
 
 ## Finalize and send
